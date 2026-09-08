@@ -40,8 +40,8 @@
     (function step(){ var p=Math.min(1,(performance.now()-t0)/1400), e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e).toLocaleString(); if(p<1) requestAnimationFrame(step); })(); }); },{threshold:.5});
   $all("[data-count]").forEach(function(el){ cio.observe(el); });
 
-  /* ── rooms (names/blurbs mirror the engine; the engine's "ready" message is the source of truth) ── */
-  var ROOMS=[
+  /* ── rooms come from rooms.js (design your own there); this list is only a fallback ── */
+  var ROOMS=(window.NEO_ROOMS && window.NEO_ROOMS.length)?window.NEO_ROOMS:[
     {id:"master",name:"Master Bedroom",blurb:"Sliding glass wardrobe, floating dresser, TV wall."},
     {id:"guest",name:"Guest Bedroom",blurb:"Four-door walnut wardrobe with loft and a floating vanity."},
     {id:"kids",name:"Kids' Bedroom",blurb:"Pastel wardrobe, open shelving, a compact vanity."},
@@ -58,10 +58,12 @@
     {id:"foyer",name:"Foyer",blurb:"Shoe cabinet, loft above and a tall walnut cupboard."},
     {id:"bar",name:"Home Bar & Lounge",blurb:"Gloss bar wall with glass display and a marble TV wall."}
   ];
-  var FINISHES=[
+  var FINISHES=(window.NEO_FINISH_LIST && window.NEO_FINISH_LIST.length)?window.NEO_FINISH_LIST:[
     {id:"walnut",name:"Walnut",hex:"#6E4E35"},{id:"oak",name:"Light Oak",hex:"#D9BE97"},{id:"sage",name:"Sage Matte",hex:"#8E9C86"},
     {id:"charcoal",name:"Charcoal Matte",hex:"#3B3D40"},{id:"gloss",name:"Gloss White",hex:"#F4F3EF"},{id:"glass",name:"Fluted Glass · Black",hex:"#2a2a2e"}
   ];
+  /* a room with its own units is sent as a definition; a bare id uses the engine's built-in room */
+  function roomMsg(id){ var r=ROOMS.filter(function(x){ return x.id===id; })[0]; return (r && r.units && r.units.length)?{cmd:"room",def:r}:{cmd:"room",id:id}; }
   var state={room:"master",finish:"",units:[],doors:false,exploded:false,tour:false};
 
   /* room rail */
@@ -94,13 +96,13 @@
     $all(".chip",finishChips).forEach(function(c){ c.classList.toggle("is-on",c.dataset.finish===""); });
     $all(".act").forEach(function(a){ a.classList.remove("is-on"); });
     var r=ROOMS.filter(function(x){ return x.id===id; })[0]; $("#hudRoom").textContent=(r?r.name:id).toUpperCase(); $("#hudFinish").textContent="AS DESIGNED";
-    send({cmd:"room",id:id});
+    send(roomMsg(id));
   }
   function setFinish(fid){
     state.finish=fid;
     $all(".chip",finishChips).forEach(function(c){ c.classList.toggle("is-on",c.dataset.finish===fid); });
     var f=FINISHES.filter(function(x){ return x.id===fid; })[0]; $("#hudFinish").textContent=(f?f.name:"As designed").toUpperCase();
-    if(fid) send({cmd:"finish",id:fid}); else send({cmd:"room",id:state.room});
+    if(fid) send({cmd:"finish",id:fid}); else send(roomMsg(state.room));
   }
   $all(".act").forEach(function(b){
     b.addEventListener("click",function(){
