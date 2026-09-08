@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo CAD — private preview</title>
+<meta name="description" content="Neo CAD: fifteen virtual rooms, every panel real. A private, cinematic demo of modular furniture before it exists.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Neo CAD — private preview">
+<meta property="og:description" content="Fifteen virtual rooms. Every panel, hinge and edge-band real. Open the doors, take it apart, watch it assemble.">
+<meta property="og:image" content="https://devkancheti4-design.github.io/neo-cad/rooms/master.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="neo.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ─── access gate ─── -->
+<section class="gate" id="gate">
+  <div class="gate-card">
+    <div class="mono muted">NEO CAD · PRIVATE PREVIEW</div>
+    <h1>This demo is by invitation.</h1>
+    <p class="muted">Enter the access code you were given. It opens fifteen virtual rooms, every panel of every unit rendered from the real cutting plan.</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="gateKey" type="text" placeholder="ACCESS CODE" aria-label="Access code" spellcheck="false">
+      <button class="btn btn-accent" type="submit">Enter</button>
+    </form>
+    <div class="mono muted small" id="gateMsg">&nbsp;</div>
+    <div class="mono muted small">Don't have one? <a href="#request" data-gate-skip>Request a private demo</a></div>
+  </div>
+</section>
+
+<!-- ─── nav ─── -->
+<header class="nav" id="nav">
+  <a class="wordmark" href="#top">NEO<span>CAD</span></a>
+  <span class="pill mono">PRIVATE PREVIEW</span>
+  <nav class="links">
+    <a href="#rooms">Rooms</a><a href="#studio">Studio</a><a href="#process">Process</a><a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn btn-accent magnetic" href="#request">Request a private demo</a>
+</header>
+
+<main id="top">
+  <!-- ─── hero: a live room ─── -->
+  <section class="hero">
+    <div class="hero-scene">
+      <iframe id="heroFrame" title="Neo CAD live room" allow="autoplay" loading="eager"></iframe>
+      <div class="hero-shade"></div>
+    </div>
+    <div class="hero-copy">
+      <div class="mono accent reveal">15 ROOMS · 4,600 DESIGNS · EVERY PANEL REAL</div>
+      <h1 class="display reveal">Show the furniture<br>before it exists.</h1>
+      <p class="lead reveal">Fifteen virtual rooms your client can walk into. Open every door. Take the wardrobe apart and watch it assemble. Every hinge, edge-band and panel is the one the factory will cut.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-accent magnetic" href="#studio">Enter the studio</a>
+        <a class="btn btn-ghost magnetic" href="#rooms">See the rooms</a>
+      </div>
+    </div>
+    <div class="scroll-cue mono">SCROLL</div>
+  </section>
+
+  <!-- ─── proof strip ─── -->
+  <section class="strip">
+    <div class="strip-item"><div class="num" data-count="15">0</div><div class="mono muted">VIRTUAL ROOMS</div></div>
+    <div class="strip-item"><div class="num" data-count="4600">0</div><div class="mono muted">CATALOGUE DESIGNS</div></div>
+    <div class="strip-item"><div class="num" data-count="12">0</div><div class="mono muted">UNIT TYPES</div></div>
+    <div class="strip-item"><div class="num">0<span class="unit">%</span></div><div class="mono muted">GUESSWORK — IT'S THE CUTTING PLAN</div></div>
+  </section>
+
+  <!-- ─── rooms ─── -->
+  <section class="section" id="rooms">
+    <div class="section-head">
+      <div class="mono accent">01 — ROOMS</div>
+      <h2 class="display-2">Fifteen rooms, ready to walk into.</h2>
+      <p class="lead muted">Each one is a complete set of modular furniture — wardrobe, dressing unit, TV wall, kitchen, crockery — on a lit stage you can orbit all the way round. Pick one; replace any design; change its finish; open everything; take it apart and touch every panel.</p>
+    </div>
+    <div class="rail-wrap">
+      <div class="rail" id="roomRail"></div>
+      <div class="rail-nav"><button class="rbtn" data-dir="-1" aria-label="Previous">←</button><button class="rbtn" data-dir="1" aria-label="Next">→</button></div>
+    </div>
+  </section>
+
+  <!-- ─── how it works ─── -->
+  <section class="section" id="how">
+    <div class="section-head">
+      <div class="mono accent">HOW IT WORKS</div>
+      <h2 class="display-2">The customer talks. The room listens.</h2>
+      <p class="lead muted">A real example: "Kids' room. Double bed. Minimalist cupboards. No TV, no dressing unit." Watch it happen in the studio.</p>
+      <a class="btn btn-accent magnetic" href="#studio" id="playDemo">▶ Play the demo</a>
+    </div>
+    <div class="cards3 steps">
+      <article class="card reveal"><div class="mono accent">01</div><h3>Choose a room</h3><p class="muted">Fifteen ready rooms — bedrooms, kitchens, living, dining, dressing, office, foyer, bar.</p></article>
+      <article class="card reveal"><div class="mono accent">02</div><h3>Tell us the brief</h3><p class="muted">Bed size, style, what to leave out. Or drag the blue dots to make the room the size of theirs.</p></article>
+      <article class="card reveal"><div class="mono accent">03</div><h3>We arrange it, live</h3><p class="muted">The bed footprint appears on the floor, unwanted units switch off, the finish changes — while they watch.</p></article>
+      <article class="card reveal"><div class="mono accent">04</div><h3>They get the model</h3><p class="muted">The exact model, every panel priced from the cutting plan, and the factory-ready drawings behind it.</p></article>
+    </div>
+  </section>
+
+  <!-- ─── studio ─── -->
+  <section class="section studio" id="studio">
+    <div class="section-head">
+      <div class="mono accent">02 — STUDIO</div>
+      <h2 class="display-2">Your client's room. Live.</h2>
+    </div>
+    <div class="studio-grid">
+      <div class="scene">
+        <iframe id="studioFrame" title="Neo CAD studio" loading="lazy"></iframe>
+        <div class="scene-hud mono">
+          <span id="hudRoom">MASTER BEDROOM</span><span class="dot"></span><span id="hudFinish">AS DESIGNED</span>
+        </div>
+        <div class="scene-hint mono muted" id="sceneHint">DRAG TO ORBIT 360° · SCROLL TO ZOOM · TAP A DOOR TO OPEN IT</div>
+        <div class="demo-cap mono" id="demoCap" hidden></div>
+        <div class="sel-card" id="selCard" hidden>
+          <div class="mono accent" id="selUnit">UNIT</div>
+          <div class="sel-part" id="selPart">Side panel</div>
+          <div class="mono muted" id="selDims">2100 × 600 × 18 MM</div>
+          <div class="sel-lam" id="selLam"><span class="sw" id="selSw"></span><span id="selLamName">MDF 1135 · White</span></div>
+          <div class="mono muted" id="selEdges">PVC EDGE BAND ON 3 EDGES</div>
+        </div>
+      </div>
+      <aside class="panel">
+        <div class="panel-block">
+          <div class="mono muted">ROOM</div>
+          <div class="chips" id="roomChips"></div>
+        </div>
+        <div class="panel-block" id="roomSize" hidden>
+          <div class="mono muted">ROOM SIZE</div>
+          <div class="room-dims" id="roomDims">4200 × 4000 MM</div>
+          <div class="mono muted small" id="roomExt">DRAG THE BLUE DOTS ON THE FLOOR TO EXTEND THE SPACE — THE FURNITURE STAYS PUT</div>
+        </div>
+        <div class="panel-block">
+          <div class="mono muted">FURNITURE IN THIS ROOM</div>
+          <div class="toggles" id="unitToggles"></div>
+        </div>
+        <div class="panel-block brief">
+          <div class="mono muted">CUSTOMER BRIEF</div>
+          <div class="brief-row">
+            <label class="mono muted small">BED</label>
+            <div class="chips" id="bedChips">
+              <button class="chip is-on" data-bed="">None</button><button class="chip" data-bed="single">Single</button><button class="chip" data-bed="double">Double</button><button class="chip" data-bed="queen">Queen</button><button class="chip" data-bed="king">King</button>
+            </div>
+          </div>
+          <div class="brief-row">
+            <label class="mono muted small">STYLE</label>
+            <div class="chips" id="styleChips"><button class="chip is-on" data-style="">As designed</button><button class="chip" data-style="minimal">Minimalist · white, handleless</button></div>
+          </div>
+          <div class="mono muted small">Switch off anything the customer doesn't want in the furniture list above, then:</div>
+          <button class="btn btn-accent wide magnetic" id="arrangeBtn" type="button">Arrange it for me</button>
+        </div>
+        <div class="panel-block">
+          <div class="mono muted">FINISH <span class="faint">· six, deliberately</span></div>
+          <div class="chips" id="finishChips"><button class="chip is-on" data-finish="">As designed</button></div>
+        </div>
+        <div class="panel-block">
+          <div class="mono muted">ACTIONS</div>
+          <div class="actions">
+            <button class="act" data-act="doors">Open every door</button>
+            <button class="act" data-act="explode">Take it apart</button>
+            <button class="act" data-act="assemble">Watch it assemble</button>
+            <button class="act" data-act="tour">Cinematic tour</button>
+            <button class="act ghost" data-act="reset">Reset</button>
+          </div>
+        </div>
+        <div class="panel-block stats">
+          <div class="stat"><div class="num" id="stUnits">–</div><div class="mono muted">UNITS</div></div>
+          <div class="stat"><div class="num" id="stPanels">–</div><div class="mono muted">PANELS</div></div>
+          <div class="stat"><div class="num" id="stSft">–</div><div class="mono muted">SQ FT</div></div>
+          <div class="stat"><div class="num" id="stBoards">–</div><div class="mono muted">BOARDS</div></div>
+        </div>
+        <div class="panel-block price">
+          <div class="mono muted">PRICE</div>
+          <div class="price-line"><span class="display-3">Custom</span><span class="muted">per room, per finish</span></div>
+          <a class="btn btn-accent wide magnetic" href="#request" id="priceBtn">Get this room priced</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ─── process ─── -->
+  <section class="section" id="process">
+    <div class="section-head">
+      <div class="mono accent">03 — WHAT THE CLIENT SEES · WHAT THE FACTORY GETS</div>
+      <h2 class="display-2">One model. Two audiences.</h2>
+    </div>
+    <div class="cards3">
+      <article class="card reveal">
+        <div class="mono accent">CLIENT</div>
+        <h3>A room they can believe.</h3>
+        <p class="muted">Real laminates with edge-banding on every visible edge, cup hinges that swing, drawers that only open when the door is out of the way, glass that is glass.</p>
+      </article>
+      <article class="card reveal">
+        <div class="mono accent">DESIGNER</div>
+        <h3>Fifteen rooms in fifteen minutes.</h3>
+        <p class="muted">Start from a curated room, swap one of six finishes, switch a unit off. Every change is a rebuilt model, not a photo filter.</p>
+      </article>
+      <article class="card reveal">
+        <div class="mono accent">FACTORY</div>
+        <h3>The same model becomes the cutting plan.</h3>
+        <p class="muted">Process sheet with square feet and edge-band metres, guillotine nesting on 8×4 boards, System 32 drilling, DXF for the CNC. No re-drawing, no surprises.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ─── pricing ─── -->
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <div class="mono accent">04 — PRICING</div>
+      <h2 class="display-2">Custom, always.</h2>
+      <p class="lead muted">Neo CAD is licensed per studio, per showroom or per factory, with your rooms, your laminates and your rates loaded. We price it with you, on a call.</p>
+    </div>
+    <div class="cards3">
+      <article class="tier reveal"><div class="mono muted">DESIGN STUDIOS</div><div class="display-3">Custom</div><ul><li>Your catalogue rooms and finishes</li><li>Client presentation mode</li><li>Priced proposals per room</li></ul><a class="btn btn-ghost wide" href="#request">Talk to us</a></article>
+      <article class="tier featured reveal"><div class="mono accent">SHOWROOMS &amp; FACTORIES</div><div class="display-3">Custom</div><ul><li>Everything in Studios</li><li>Cutting plan, nesting, DXF, drilling</li><li>Your board and hardware rates</li><li>White-label on your domain</li></ul><a class="btn btn-accent wide magnetic" href="#request">Talk to us</a></article>
+      <article class="tier reveal"><div class="mono muted">ENTERPRISE &amp; DEALER NETWORKS</div><div class="display-3">Custom</div><ul><li>Multi-showroom, multi-city</li><li>Integration with your order flow</li><li>Dedicated rooms built for your range</li></ul><a class="btn btn-ghost wide" href="#request">Talk to us</a></article>
+    </div>
+  </section>
+
+  <!-- ─── request ─── -->
+  <section class="section request" id="request">
+    <div class="section-head">
+      <div class="mono accent">05 — REQUEST</div>
+      <h2 class="display-2">Request a private demo.</h2>
+      <p class="lead muted">Tell us which rooms you sell. We'll build one of yours and walk you through it.</p>
+    </div>
+    <iframe name="reqSink" id="reqSink" title="request sink" hidden></iframe>
+    <form class="req" name="neo-request" method="POST" data-netlify="true" netlify-honeypot="website" id="reqForm">
+      <input type="hidden" name="form-name" value="neo-request">
+      <input type="hidden" name="room" id="reqRoom"><input type="hidden" name="finish" id="reqFinish">
+      <p class="hp"><label>Website <input name="website"></label></p>
+      <div class="two"><label>Name<input name="name" required></label><label>Company<input name="company"></label></div>
+      <div class="two"><label>Email<input name="email" type="email" required></label><label>City / country<input name="city"></label></div>
+      <label>Rooms you sell<input name="rooms" placeholder="Bedrooms, kitchens, living…"></label>
+      <label>Anything else<textarea name="message" rows="4"></textarea></label>
+      <button class="btn btn-accent magnetic" type="submit">Send request</button>
+      <div class="mono muted small" id="reqMsg">&nbsp;</div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wordmark">NEO<span>CAD</span></div>
+  <div class="mono muted">Built on the open-source <a href="https://github.com/devkancheti4-design/cupboard-cad" target="_blank" rel="noopener">Cupboard CAD</a> engine (MIT). Neo CAD rooms, presentation and licensing are proprietary. · 2026</div>
+</footer>
+
+<script src="neo.js"></script>
+</body>
+</html>
