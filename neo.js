@@ -154,6 +154,8 @@
   /* messages back from the engine: unit list + live stats */
   window.addEventListener("message",function(ev){
     var m=ev.data||{}; if(m.src!=="cupboard-cad") return;
+    /* the browser dropped a 3D view to save memory (mostly phones): reload that frame */
+    if(m.event==="error"){ [hero,studio].forEach(function(f){ if(f && ev.source===f.contentWindow){ var s=f.src; setTimeout(function(){ f.src=s; },800); } }); return; }
     if(m.event==="select" && ev.source===studio.contentWindow){ showSel(m.item); return; }
     if(m.event==="stats" && ev.source===studio.contentWindow){
       var st=m.stats||{};

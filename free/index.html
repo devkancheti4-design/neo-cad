@@ -214,7 +214,17 @@ button{font:inherit;color:inherit}
     }
     else if(m.event==="stats") renderStats(m.stats||{});
     else if(m.event==="select") renderSel(m.item);
+    else if(m.event==="error") recover();
   });
+
+  /* the browser can drop the 3D view to save memory (mostly on phones): say so and bring it back */
+  var recovering=0;
+  function recover(){
+    if(recovering>2){ $("#loaderMsg").textContent="This device ran out of graphics memory. Try closing other tabs, then reload."; $("#loader").classList.remove("off"); return; }
+    recovering++; state.ready=false; resetToggles(); renderSel(null);
+    $("#loaderMsg").textContent="The 3D view was reset by your browser — reloading…"; $("#loader").classList.remove("off");
+    setTimeout(function(){ frame.src=ENGINE+"?embed=1&theme=neo&room="+encodeURIComponent(state.room); },800);
+  }
 
   /* ── rooms ── */
   var roomChips=$("#roomChips");
