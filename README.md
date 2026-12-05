@@ -8,6 +8,11 @@ factory will cut.
 **Live demo:** https://devkancheti4-design.github.io/neo-cad/ — access code `NEO-2026`
 (or open `?key=NEO-2026`).
 
+**Free prototype (no code, no sign-up):** https://devkancheti4-design.github.io/neo-cad/free/ — one page:
+the live viewer, all fifteen rooms, finishes, open / take apart / assemble / tour, live cutting-list numbers.
+Link straight to a room with its id, e.g. [`/free/#kids`](https://devkancheti4-design.github.io/neo-cad/free/#kids).
+Source: [`free/index.html`](free/index.html).
+
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-2f5cff)](LICENSE) [![Commercial licence](https://img.shields.io/badge/commercial%20use-paid%20licence-f59e0b)](COMMERCIAL-LICENSE.md)
 [![Engine](https://img.shields.io/badge/engine-Cupboard%20CAD-2f5cff)](https://github.com/devkancheti4-design/cupboard-cad)
 
